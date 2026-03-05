@@ -1,0 +1,1 @@
+# NYC SAT Score Predictor\nThis app uses a Random Forest model to estimate SAT performance in NYC schools.\n\n### How to Run\n1. Install: `pip install -r requirements.txt`\n2. Run: `streamlit run app.py`
