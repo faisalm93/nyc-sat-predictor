@@ -7,30 +7,30 @@ import altair as alt
 st.set_page_config(page_title="NYC SAT Analytics", page_icon="🍎", layout="wide")
 
 # Load assets
-@st.cache_resource # This makes the app faster!
+@st.cache_resource # Pro move: cache data so the app stays fast!
 def load_assets():
     model = joblib.load('sat_predictor_model.pkl')
     cols = joblib.load('model_columns.pkl')
     df = pd.read_csv('schools.csv')
-    # Add funding info to the dataframe for the chart
     funding = pd.read_csv('funding.csv')
-    df = pd.merge(df, funding, on='dbn')
-    df['total_SAT'] = df['average_math'] + df['average_reading'] + df['average_writing']
-    return model, cols, df
+    # Merge for visualization
+    df_full = pd.merge(df, funding, on='dbn')
+    df_full['total_SAT'] = df_full['average_math'] + df_full['average_reading'] + df_full['average_writing']
+    return model, cols, df_full
 
 model, cols, df = load_assets()
 
-# Sidebar
-st.sidebar.header("Settings")
-app_mode = st.sidebar.selectbox("Choose Mode", ["Data Explorer", "SAT Predictor"])
+# Navigation
+st.sidebar.title("Navigation")
+page = st.sidebar.radio("Go to", ["Dashboard", "Predictor"])
 
-if app_mode == "Data Explorer":
+if page == "Dashboard":
     st.title("📊 NYC School Data Explorer")
-    st.write("Explore the relationship between funding and SAT scores.")
+    st.markdown("Exploring the relationship between school funding and SAT performance.")
 
-    # Create a scatter plot
-    chart = alt.Chart(df).mark_circle(size=60).encode(
-        x=alt.X('budget_per_student', title='Budget ($)'),
+    # Interactive Chart
+    chart = alt.Chart(df).mark_circle(size=80).encode(
+        x=alt.X('budget_per_student', title='Budget per Student ($)'),
         y=alt.Y('total_SAT', title='Total SAT Score'),
         color='borough',
         tooltip=['school_name', 'borough', 'total_SAT', 'budget_per_student']
@@ -38,10 +38,13 @@ if app_mode == "Data Explorer":
 
     st.altair_chart(chart, use_container_width=True)
     
-    st.dataframe(df[['school_name', 'borough', 'total_SAT', 'budget_per_student']])
+    # Data Table
+    with st.expander("View Raw Data"):
+        st.dataframe(df[['school_name', 'borough', 'total_SAT', 'budget_per_student']])
 
 else:
     st.title("🔮 SAT Score Predictor")
+    st.write("Adjust the parameters to see how the model estimates SAT scores.")
     
     col1, col2 = st.columns(2)
     with col1:
@@ -49,7 +52,7 @@ else:
     with col2:
         borough = st.selectbox("Select Borough", ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"])
 
-    if st.button("Predict Results"):
+    if st.button("Generate Prediction"):
         input_df = pd.DataFrame(0, index=[0], columns=cols)
         input_df['budget_per_student'] = budget
         if f'borough_{borough}' in cols:
@@ -57,3 +60,4 @@ else:
             
         prediction = model.predict(input_df)[0]
         st.metric("Predicted Average SAT", f"{int(prediction)} points")
+        st.info("The model uses a Random Forest Regressor to calculate this estimate.")
