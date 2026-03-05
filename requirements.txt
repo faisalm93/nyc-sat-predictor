@@ -1,1 +1,5 @@
-pandas\nnumpy\nscikit-learn\njoblib\nstreamlit
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
