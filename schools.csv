@@ -1,0 +1,51 @@
+dbn,school_name,borough,average_math,average_reading,average_writing
+61X000,High School 0,Brooklyn,688,465,453
+24X001,High School 1,Brooklyn,660,569,742
+81X002,High School 2,Manhattan,630,444,623
+70X003,High School 3,Brooklyn,440,461,624
+30X004,High School 4,Staten Island,427,533,525
+92X005,High School 5,Brooklyn,534,683,529
+96X006,High School 6,Bronx,600,427,452
+84X007,High School 7,Bronx,727,507,571
+84X008,High School 8,Bronx,667,443,617
+97X009,High School 9,Bronx,432,739,559
+33X010,High School 10,Staten Island,447,685,597
+12X011,High School 11,Queens,461,730,646
+31X012,High School 12,Manhattan,615,527,723
+62X013,High School 13,Bronx,692,747,602
+11X014,High School 14,Brooklyn,498,630,583
+97X015,High School 15,Bronx,571,589,522
+39X016,High School 16,Brooklyn,613,624,654
+47X017,High School 17,Brooklyn,434,682,693
+11X018,High School 18,Bronx,626,520,679
+73X019,High School 19,Staten Island,500,515,724
+69X020,High School 20,Brooklyn,530,632,497
+30X021,High School 21,Brooklyn,656,658,597
+42X022,High School 22,Bronx,404,597,639
+85X023,High School 23,Brooklyn,617,536,543
+67X024,High School 24,Brooklyn,654,717,496
+31X025,High School 25,Bronx,682,564,600
+98X026,High School 26,Bronx,606,624,523
+58X027,High School 27,Manhattan,414,706,586
+68X028,High School 28,Staten Island,745,633,725
+51X029,High School 29,Staten Island,441,571,748
+69X030,High School 30,Brooklyn,578,551,658
+89X031,High School 31,Staten Island,462,714,547
+24X032,High School 32,Brooklyn,630,559,651
+71X033,High School 33,Manhattan,640,495,745
+71X034,High School 34,Bronx,451,632,546
+56X035,High School 35,Bronx,495,579,547
+71X036,High School 36,Bronx,621,512,598
+60X037,High School 37,Staten Island,630,717,707
+64X038,High School 38,Manhattan,636,451,527
+73X039,High School 39,Staten Island,542,667,438
+12X040,High School 40,Staten Island,570,694,737
+60X041,High School 41,Manhattan,428,512,528
+16X042,High School 42,Manhattan,435,500,666
+30X043,High School 43,Manhattan,412,512,550
+82X044,High School 44,Manhattan,559,480,697
+48X045,High School 45,Bronx,726,586,498
+27X046,High School 46,Queens,586,512,662
+13X047,High School 47,Queens,642,401,651
+98X048,High School 48,Manhattan,485,529,543
+69X049,High School 49,Queens,683,619,745
